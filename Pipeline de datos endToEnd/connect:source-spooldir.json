@@ -1,0 +1,20 @@
+{
+  "name": "spooldir-csv-transactions",
+  "config": {
+    "connector.class": "com.github.jcustenborder.kafka.connect.spooldir.SpoolDirCsvSourceConnector",
+    "tasks.max": "1",
+    "topic": "trx-fraud-transactions",
+    "input.path": "/data/in",
+    "finished.path": "/data/finished",
+    "error.path": "/data/error",
+    "input.file.pattern": "financial_transactions.*\\.csv",
+    "csv.first.row.as.header": "true",
+    "schema.generation.enabled": "false",
+    "key.schema": "STRING",
+    "value.schema": "STRING",
+    "key.fields": "transaction_id",
+    "value.converter": "org.apache.kafka.connect.json.JsonConverter",
+    "value.converter.schemas.enable": "false",
+    "timestamp.field": "timestamp"
+  }
+}
